@@ -1,0 +1,72 @@
+<div class="container">
+  <h2>LISTADO DE PERSONAS</h2>
+
+  <!-- Formulario para crear cliente -->
+  <div class="crear-cliente-section">
+    <h3>Crear Cliente</h3>
+    <div class="form-group">
+      <label for="nombreCliente">Nombre:</label>
+      <input
+        id="nombreCliente"
+        type="text"
+        [(ngModel)]="nuevoCliente.nombre"
+        placeholder="Ingrese el nombre"
+      />
+    </div>
+    <div class="form-group">
+      <label for="edadCliente">Edad:</label>
+      <input
+        id="edadCliente"
+        type="number"
+        [(ngModel)]="nuevoCliente.edad"
+        placeholder="Ingrese la edad"
+        min="1"
+      />
+    </div>
+    <button class="btn-crear" (click)="crearCliente()">Crear Cliente</button>
+    <div *ngIf="mensajeCreacion" class="mensaje-creacion" [class.error]="esError">
+      {{ mensajeCreacion }}
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <label for="filtro">Filtrar por nombre:</label>
+    <input
+      id="filtro"
+      type="text"
+      [(ngModel)]="filtro"
+      (input)="filtrar()"
+      placeholder="Escribe un nombre para buscar..."
+    />
+  </div>
+
+  <div *ngIf="edadMaxima !== null" class="edad-maxima">
+    <strong>Edad Máxima Registrada</strong>
+    <span>{{ edadMaxima }} años</span>
+  </div>
+
+  <ul class="personas-list" *ngIf="personasFiltradas.length > 0">
+    <li
+      *ngFor="let persona of personasFiltradas"
+      (click)="seleccionarPersona(persona)"
+      class="persona-item"
+    >
+      <span class="persona-nombre">{{ persona.nombre }}</span>
+    </li>
+  </ul>
+
+  <div *ngIf="personasFiltradas.length === 0" class="empty-state">
+    <p>No se encontraron personas con ese nombre</p>
+  </div>
+
+  <div *ngIf="nombreSeleccionado" class="seleccion-info">
+    <div class="info-row">
+      <strong>Nombre seleccionado:</strong>
+      <span class="valor">{{ nombreSeleccionado }}</span>
+    </div>
+    <div class="info-row">
+      <strong>Edad:</strong>
+      <span class="valor">{{ edadSeleccionada }} años</span>
+    </div>
+  </div>
+</div>
